@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gallery – BUCOSA</title>
+    <meta
+      name="description"
+      content="Photo gallery of the BUCOSA family at Bugema University."
+    />
+    <meta
+      name="theme-color"
+      content="#060a14"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f3f6fb"
+      media="(prefers-color-scheme: light)"
+    />
+    <!-- Open Graph (link previews). For full previews, replace the relative image path
+     with the full address of your published site (see README). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BUCOSA" />
+    <meta property="og:title" content="Gallery – BUCOSA" />
+    <meta
+      property="og:description"
+      content="Photo gallery of the BUCOSA family at Bugema University."
+    />
+    <meta property="og:image" content="assets/images/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg" />
+    <link rel="apple-touch-icon" href="assets/images/logo.jpeg" />
+    <!-- Runs BEFORE the page is drawn: sets the saved theme (no flash) and
+     hides text until it is translated if a non-English language was saved. -->
+    <script>
+      (function () {
+        var r = document.documentElement;
+        try {
+          var p = localStorage.getItem("bucosa-theme") || "system";
+          var dark =
+            p === "dark" ||
+            (p === "system" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          r.setAttribute("data-theme", dark ? "dark" : "light");
+          var l = localStorage.getItem("bucosa-lang");
+          if (l && l !== "en") r.classList.add("i18n-pending");
+        } catch (e) {
+          /* storage unavailable: keep defaults */
+        }
+        r.classList.add("js");
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-title="title.gallery">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+    <div class="progress" aria-hidden="true"></div>
+    <!-- Slowly moving coloured light behind the page (transform animation only) -->
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="nav">
+          <a class="brand" href="index.html">
+            <span class="ph logo" data-ph="B"
+              ><img
+                src="assets/images/logo.jpeg"
+                alt="BUCOSA logo"
+                width="40"
+                height="40"
+                decoding="async"
+            /></span>
+            <span class="brand-text">BUCOSA</span>
+          </a>
+          <button
+            class="burger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu"
+            data-i18n-aria="nav.menu"
+            aria-label="Open or close the menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <div class="menu" id="menu">
+            <nav aria-label="Main navigation" data-i18n-aria="nav.main">
+              <ul>
+                <li>
+                  <a class="link" href="index.html" data-i18n="nav.home"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a class="link" href="about.html" data-i18n="nav.about"
+                    >About</a
+                  >
+                </li>
+                <li>
+                  <a class="link" href="leadership.html" data-i18n="nav.leaders"
+                    >Leadership</a
+                  >
+                </li>
+                <li>
+                  <a class="link" href="events.html" data-i18n="nav.events"
+                    >Events</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="link"
+                    href="gallery.html"
+                    aria-current="page"
+                    data-i18n="nav.gallery"
+                    >Gallery</a
+                  >
+                </li>
+                <li>
+                  <a class="link" href="join.html" data-i18n="nav.join"
+                    >Join &amp; Contact</a
+                  >
+                </li>
+              </ul>
+            </nav>
+            <div class="tools">
+              <!-- Theme switcher: Light / Dark / System (saved in localStorage) -->
+              <div
+                class="seg"
+                role="group"
+                data-i18n-aria="nav.theme"
+                aria-label="Theme"
+              >
+                <button
+                  type="button"
+                  data-theme-set="light"
+                  aria-pressed="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                      d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                    /></svg
+                  ><span class="sr-only" data-i18n="theme.light">Light</span>
+                </button>
+                <button
+                  type="button"
+                  data-theme-set="dark"
+                  aria-pressed="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
+                    /></svg
+                  ><span class="sr-only" data-i18n="theme.dark">Dark</span>
+                </button>
+                <button
+                  type="button"
+                  data-theme-set="system"
+                  aria-pressed="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M8 20h8M12 16v4" /></svg
+                  ><span class="sr-only" data-i18n="theme.system">System</span>
+                </button>
+              </div>
+              <!-- Language switcher: English / Français / Kiswahili -->
+              <div
+                class="seg"
+                role="group"
+                data-i18n-aria="nav.lang"
+                aria-label="Language"
+              >
+                <button
+                  type="button"
+                  data-lang-set="en"
+                  lang="en"
+                  aria-label="English"
+                  aria-pressed="true"
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  data-lang-set="fr"
+                  lang="fr"
+                  aria-label="Français"
+                  aria-pressed="false"
+                >
+                  FR
+                </button>
+                <button
+                  type="button"
+                  data-lang-set="sw"
+                  lang="sw"
+                  aria-label="Kiswahili"
+                  aria-pressed="false"
+                >
+                  SW
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="page-head">
+        <div class="container">
+          <h1 class="reveal" data-i18n="gallery.h1">
+            Our memories in pictures.
+          </h1>
+          <p class="lead reveal" data-i18n="gallery.lead" style="--d: 1">
+            Moments from the BUCOSA family. Click a photo to enlarge it.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 1rem">
+        <div class="container">
+          <div class="gallery">
+            <button
+              type="button"
+              class="ph wide reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-01.png"
+                alt="BUCOSA gallery photo 1"
+                data-i18n-alt="gallery.alt"
+                data-n="1"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-02.png"
+                alt="BUCOSA gallery photo 2"
+                data-i18n-alt="gallery.alt"
+                data-n="2"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-03.jpg"
+                alt="BUCOSA gallery photo 3"
+                data-i18n-alt="gallery.alt"
+                data-n="3"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-04.png"
+                alt="BUCOSA gallery photo 4"
+                data-i18n-alt="gallery.alt"
+                data-n="4"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-05.jpg"
+                alt="BUCOSA gallery photo 5"
+                data-i18n-alt="gallery.alt"
+                data-n="5"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph wide reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-06.jpg"
+                alt="BUCOSA gallery photo 6"
+                data-i18n-alt="gallery.alt"
+                data-n="6"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-07.jpg"
+                alt="BUCOSA gallery photo 7"
+                data-i18n-alt="gallery.alt"
+                data-n="7"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-08.jpg"
+                alt="BUCOSA gallery photo 8"
+                data-i18n-alt="gallery.alt"
+                data-n="8"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph wide reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-09.jpg"
+                alt="BUCOSA gallery photo 9"
+                data-i18n-alt="gallery.alt"
+                data-n="9"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-10.jpg"
+                alt="BUCOSA gallery photo 10"
+                data-i18n-alt="gallery.alt"
+                data-n="10"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-11.jpg"
+                alt="BUCOSA gallery photo 11"
+                data-i18n-alt="gallery.alt"
+                data-n="11"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <button
+              type="button"
+              class="ph reveal"
+              data-lb
+              data-group="gallery"
+              data-ph="BUCOSA"
+            >
+              <img
+                src="assets/gallery/gallery-12.png"
+                alt="BUCOSA gallery photo 12"
+                data-i18n-alt="gallery.alt"
+                data-n="12"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="index.html">
+              <span class="ph logo" data-ph="B"
+                ><img
+                  src="assets/images/logo.jpeg"
+                  alt="BUCOSA logo"
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  decoding="async"
+              /></span>
+              <span class="brand-text">BUCOSA</span>
+            </a>
+            <p data-i18n="brand.full">
+              Bugema University Congolese Students Association
+            </p>
+            <p><strong data-i18n="motto">United for a Better Future</strong></p>
+          </div>
+          <div>
+            <h2 data-i18n="foot.explore">Explore</h2>
+            <ul>
+              <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+              <li><a href="about.html" data-i18n="nav.about">About</a></li>
+              <li>
+                <a href="leadership.html" data-i18n="nav.leaders">Leadership</a>
+              </li>
+              <li><a href="events.html" data-i18n="nav.events">Events</a></li>
+              <li>
+                <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+              </li>
+              <li>
+                <a href="join.html" data-i18n="nav.join">Join &amp; Contact</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 data-i18n="foot.follow">Follow us</h2>
+            <ul>
+              <li>
+                <a
+                  class="ig"
+                  data-ig
+                  href="https://instagram.com/bucosa_family"
+                  target="_blank"
+                  rel="noopener"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg
+                  ><span data-i18n="foot.ig">Instagram @BUCOSA_FAMILY</span></a
+                >
+              </li>
+            </ul>
+            <h2 style="margin-top: 1.4rem" data-i18n="foot.campus">
+              Campus address
+            </h2>
+            <address style="font-style: normal">
+              Bugema University, 32 km Gayaza–Zirobwe Road, Uganda
+            </address>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span data-i18n="foot.rights">© 2026 Joel. All rights reserved.</span>
+          <span data-i18n="foot.exam"
+            >Academic examination project (BBCT 1106), not the official BUCOSA
+            website</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <button
+      class="to-top"
+      type="button"
+      data-i18n-aria="top"
+      aria-label="Back to top"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <!-- Lightbox (opened by JavaScript when a photo is clicked) -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      data-i18n-aria="nav.gallery"
+      aria-label="Gallery"
+    >
+      <button
+        class="lb-btn lb-close"
+        type="button"
+        data-i18n-aria="lb.close"
+        aria-label="Close"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <button
+        class="lb-btn lb-prev"
+        type="button"
+        data-i18n-aria="lb.prev"
+        aria-label="Previous photo"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
+      <button
+        class="lb-btn lb-next"
+        type="button"
+        data-i18n-aria="lb.next"
+        aria-label="Next photo"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
